@@ -1,0 +1,137 @@
+body {
+    background-image: url(https://wallpapers.com/images/featured/disney-has6vy47k75d0bzs.jpg);
+    color: #342136;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+}
+ 
+ 
+
+#tarjeta-contenedor {
+    background-color: #d4d2c7;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    border-width: 5px;
+    box-shadow: 0 10px 50px rgba(237, 87, 235, 0.534);
+    min-width: 300px;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    font-family: "Almendra", serif;
+  font-weight: 400;
+  font-style: normal;
+  border-style: double;
+  
+}
+ 
+ 
+/* Estilos para el HTML que va a inyectar JS */
+.avatar-api {
+    width: 200px;
+    border-radius: 10%;
+    border: 4px solid #521b69;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    border-style: double;
+}
+ 
+ 
+.nombre-api {
+    color: #120118;
+    font-size: 1.8rem;
+    margin: 15px 0 5px 0;
+}
+ 
+ 
+.estado-api1 {
+    background-color: #e37c49;
+    color: #270a31;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    display: inline-block;
+}
+.estado-api2 {
+    background-color: #49e3d4;
+    color: #270a31;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    display: inline-block;
+}
+.estado-api3 {
+    background-color: #7749e3;
+    color: #ddcce3;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    display: inline-block;
+}
+ 
+ 
+/* El Botón */
+button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2b2d42;
+    background-color: #f3b76a; /* Un tono neón para resaltar */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: "Almendra", serif;
+  font-weight: 700;
+  font-style: normal;
+}
+ 
+ 
+button:hover {
+    transform: scale(1.05);
+    background-color: #8d1e8b;
+    color:#ffffff;
+}
+
+.esqueleto {
+    background-color: #bf77e8;
+    border-radius: 4px;
+    animation: pulso 1.5s infinite ease-in-out;
+    margin: 0 auto; /* Para centrar */
+}
+
+@keyframes pulso {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}
+
+.esq-avatar {
+    width: 200px;
+    height: 200px;
+    border-radius: 10%;
+    margin-bottom: 25px;
+}
+
+.esq-titulo {
+    width: 60%;
+    height: 50px;
+    margin-bottom: 15px;
+}
+
+.esq-texto {
+    width: 80%;
+    height: 30px;
+}
+
+.oculto {
+    display: none !important;
+}

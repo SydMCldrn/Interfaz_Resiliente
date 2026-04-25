@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="style_disney.css">
+        <title>Disney API | Fetch</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <body>
+        <div id="tarjeta-contenedor">
+            <p>Aun no hay datos! Presiona el boton.</p>
+        </div>
+
+        <button onclick="llamarAPI()">🏰 Llamar Personaje</button>
+
+        <script>
+            function llamarAPI() {
+                const contenedor=document.getElementById("tarjeta-contenedor");
+                contenedor.innerHTML=`
+            <div id="estado-carga">
+            <div class="esqueleto esq-avatar"></div>
+            <div class="esqueleto esq-titulo"></div>
+            <div class="esqueleto esq-texto"></div>
+            </div>
+`;
+                let idAleatorio = Math.floor(Math.random() * 9820)+2;
+                fetch('https://api.disneyapi.dev/character/'+idAleatorio)
+                .then(respuesta => respuesta.json())
+                .then(datos =>{
+                    contenedor.innerHTML=`
+                    <div> 
+                        <img src="${datos.data.imageUrl}" alt="Foto de ${datos.data.name}" class="avatar-api">
+                        <h2 class="nombre-api">${datos.data.name}</h2>
+                        <span class="estado-api1">Peliculas: ${datos.data.films}</span>
+                        <span class="estado-api2">Cortos: ${datos.data.shortFilms}</span>
+                        <span class="estado-api3">Series: ${datos.data.tvShows}</span>
+                        <p style="color: #000000; font-weight: bold;">Atracciones: ${datos.data.parkAttractions}</p>
+                    </div>
+                    `;
+                    console.log(datos)
+                })
+                .catch(error =>{
+                    contenedor.innerHTML="<p>🍄 El hechizo falló ¡Inténtalo de nuevo!</p>";
+                });
+            }
+        </script>
+    </body>
+</html>
